@@ -1,0 +1,185 @@
+<Window x:Class="ZlayaPanel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ZlayaPanel"
+        Title="Злая панель" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" Width="1280" Height="800" MinWidth="1100" MinHeight="600"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="190" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="300" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Левое меню -->
+        <Border Grid.Column="0" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}"
+                BorderThickness="0,0,1,0" Padding="12,20">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="8,0,0,18">
+                    <Border Width="28" Height="28" CornerRadius="7" Background="#121217"
+                            BorderBrush="#22FFFFFF" BorderThickness="1">
+                        <Border Width="19" Height="4" CornerRadius="2" Background="#FF5A4E"
+                                VerticalAlignment="Bottom" Margin="0,0,0,7" />
+                    </Border>
+                    <TextBlock Text="Злая панель" FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <Button Style="{StaticResource NavButton}" Content="Стили" Tag="styles" Click="OnNav" />
+                <Button Style="{StaticResource NavButton}" Content="Цвета" Tag="colors" Click="OnNav" />
+                <Button Style="{StaticResource NavButton}" Content="Мой док" Tag="dock" Click="OnNav" />
+                <Button Style="{StaticResource NavButton}" Content="Мониторы" Tag="monitors" Click="OnNav" />
+                <Button Style="{StaticResource NavButton}" Content="Настройки" Tag="settings" Click="OnNav" />
+            </StackPanel>
+        </Border>
+
+        <!-- Центр -->
+        <ScrollViewer x:Name="MainScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="24">
+
+                <Grid x:Name="StylesSection" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Стили панели задач" FontSize="22" FontWeight="SemiBold" />
+                        <TextBlock Text="Нажмите на стиль, чтобы выбрать его, затем «Применить стиль»"
+                                   Foreground="{DynamicResource MutedBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel x:Name="ChipsPanel" Orientation="Horizontal" HorizontalAlignment="Right"
+                                VerticalAlignment="Top" />
+                </Grid>
+
+                <UniformGrid x:Name="StyleGrid" Columns="4" Margin="-6,0,-6,8" />
+
+                <Grid x:Name="ColorSection" Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.65*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource Box}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="ЦВЕТ — ЛЮБОЙ ОТТЕНОК" />
+                            <local:ColorPicker x:Name="Picker" />
+                            <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0"
+                                    Margin="0,14,0,0" Padding="0,14,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Красить:" Foreground="{DynamicResource MutedBrush}"
+                                               VerticalAlignment="Top" Margin="0,0,18,0" />
+                                    <CheckBox x:Name="PaintPanelBox" Style="{StaticResource Toggle}" Content="Панель"
+                                              Margin="0,0,18,0" Click="OnToggle" />
+                                    <CheckBox x:Name="PaintDockBox" Style="{StaticResource Toggle}" Content="Док"
+                                              Margin="0,0,18,0" Click="OnToggle" />
+                                    <CheckBox x:Name="PaintUiBox" Style="{StaticResource Toggle}" Content="Интерфейс"
+                                              Margin="0,0,0,0" Click="OnToggle" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource Box}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="СИНХРОНИЗАЦИЯ С WINDOWS" />
+                            <CheckBox x:Name="SyncBox" Style="{StaticResource Toggle}" Content="Меню «Пуск» у дока"
+                                      Click="OnToggle" />
+                            <TextBlock Text="Выравнивание дока и «Пуска»" FontSize="12"
+                                       Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,6" />
+                            <UniformGrid Columns="2" Margin="0,0,0,12">
+                                <Button x:Name="SegCenter" Style="{StaticResource Chip}" Content="По центру"
+                                        Tag="center" Click="OnAlign" Margin="0,0,4,0" />
+                                <Button x:Name="SegLeft" Style="{StaticResource Chip}" Content="Слева"
+                                        Tag="left" Click="OnAlign" Margin="4,0,0,0" />
+                            </UniformGrid>
+                            <CheckBox x:Name="StartBtnBox" Style="{StaticResource Toggle}" Content="Кнопка «Пуск» в доке"
+                                      Click="OnToggle" />
+                            <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource MutedBrush}"
+                                       Text="Windows открывает «Пуск» по своим правилам. Программа выравнивает док и «Пуск» по одной стороне, чтобы меню открывалось рядом с доком." />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border x:Name="DockSection" Style="{StaticResource Box}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource H2}" Text="МОЙ ДОК" />
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="64" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Размер иконок" VerticalAlignment="Center" />
+                            <Slider x:Name="SizeSlider" Grid.Column="1" Style="{StaticResource MixSlider}"
+                                    Minimum="32" Maximum="96" ValueChanged="OnSizeChanged" />
+                            <TextBlock x:Name="SizeText" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource MutedBrush}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="64" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Увеличение при наведении" VerticalAlignment="Center" />
+                            <Slider x:Name="MagSlider" Grid.Column="1" Style="{StaticResource MixSlider}"
+                                    Minimum="1" Maximum="2.5" ValueChanged="OnMagChanged" />
+                            <TextBlock x:Name="MagText" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource MutedBrush}" />
+                        </Grid>
+                        <WrapPanel x:Name="DockItemsPanel" />
+                        <Button Content="Добавить приложение…" HorizontalAlignment="Left" Click="OnAddApp" />
+                        <TextBlock Margin="0,10,0,0" FontSize="12" Foreground="{DynamicResource MutedBrush}"
+                                   TextWrapping="Wrap"
+                                   Text="Приложения можно также перетащить прямо в док. Открытые незакреплённые программы появляются справа с точкой под иконкой." />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Правая панель -->
+        <Border Grid.Column="2" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}"
+                BorderThickness="1,0,0,0">
+            <DockPanel Margin="20,24">
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+                    <Button x:Name="ApplyButton" Style="{StaticResource PrimaryButton}" Content="Применить стиль"
+                            Click="OnApply" Margin="0,0,0,8" />
+                    <Button Content="Вернуть как было" Click="OnRevert" Margin="0,0,0,8" />
+                    <Button Content="Выйти из программы" Style="{StaticResource LinkButton}" Click="OnQuit" />
+                </StackPanel>
+
+                <ScrollViewer x:Name="PanelScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <StackPanel x:Name="MonitorsSection" Margin="0,0,0,20">
+                            <TextBlock Style="{StaticResource H2}" Text="ПРИМЕНИТЬ К" />
+                            <WrapPanel x:Name="MonitorsPanel" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Style="{StaticResource H2}" Text="ИКОНОК В ДОКЕ" />
+                            <StackPanel x:Name="SlotsPanel" Orientation="Horizontal" Margin="0,0,0,10" />
+                            <TextBlock x:Name="SlotsText" FontSize="12" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource MutedBrush}" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="SettingsSection">
+                            <TextBlock Style="{StaticResource H2}" Text="ЗАПУСК" />
+                            <CheckBox x:Name="DockBox" Style="{StaticResource Toggle}" Content="Показывать док"
+                                      Click="OnToggle" />
+                            <CheckBox x:Name="AutostartBox" Style="{StaticResource Toggle}"
+                                      Content="Запускать вместе с Windows" Click="OnAutostart" />
+                            <CheckBox x:Name="HidePanelBox" Style="{StaticResource Toggle}"
+                                      Content="Скрывать системную панель" Click="OnToggle" />
+                            <CheckBox x:Name="WinKeyBox" Style="{StaticResource Toggle}"
+                                      Content="Клавиша Win открывает этот «Пуск»" Click="OnToggle" />
+                            <CheckBox x:Name="SoundBtnBox" Style="{StaticResource Toggle}"
+                                      Content="Кнопка звука в доке" Click="OnToggle" />
+                            <CheckBox x:Name="HoverBox" Style="{StaticResource Toggle}"
+                                      Content="Предпросмотр окон при наведении" Click="OnToggle" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

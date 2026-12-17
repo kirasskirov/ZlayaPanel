@@ -1,0 +1,20 @@
+<Window x:Class="ZlayaPanel.DockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Злая панель — док"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" Topmost="True" ResizeMode="NoResize" ShowActivated="False"
+        AllowDrop="True" Drop="OnDrop"
+        UseLayoutRounding="False" SnapsToDevicePixels="False">
+
+    <Canvas x:Name="Surface" Background="Transparent">
+        <Border x:Name="Bar">
+            <Border.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Настройки…" Click="OnSettings" />
+                    <MenuItem Header="Выход (вернуть панель задач)" Click="OnExit" />
+                </ContextMenu>
+            </Border.ContextMenu>
+        </Border>
+    </Canvas>
+</Window>
